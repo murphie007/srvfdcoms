@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Image Hotspot with Modals and Headings</title>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+    .image-container {
+      position: relative;
+      display: inline-block;
+    }
+    .hotspot {
+      border-radius: 50%;
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background-color: red;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid white;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.8);
+    }
+    .modal-box {
+      position: relative;
+      margin: 5% auto;
+      padding: 20px;
+      width: 70%;
+      background: white;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .modal-content {
+      max-width: 100%;
+      height: auto;
+    }
+    .modal-heading {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #333;
+    }
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      color: #aaa;
+      font-size: 30px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  
+    .modal-description {
+      font-size: 11pt;
+      font-weight: normal;
+      color: #333;
+      margin-top: 15px;
+      text-align: center;
+    }
+
+
+    .hotspot-red { background-color: red; }
+    .hotspot-blue { background-color: blue; }
+    .hotspot-green { background-color: green; }
+    .hotspot-yellow { background-color: yellow; }
+    .hotspot-orange { background-color: orange; }
+    .hotspot-purple { background-color: purple; }
+    .hotspot-pink { background-color: pink; }
+    .hotspot-cyan { background-color: cyan; }
+
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+</style>
+</head>
+<!-- Password check disabled -->
+<body>
+<!--
+<script>
+  function checkPassword() {
+    const password = prompt("Please enter the password to access the map:");
+    if (password !== "FliTown123") {
+      alert("Incorrect password. Access denied.");
+      document.body.innerHTML = "<h2 style='text-align:center;margin-top:20%;font-family:sans-serif;'>Access Denied</h2>";
+    } else {
+      document.getElementById("imageContainer").style.display = "block";
+    }
+  }
+</script>
+-->
+<div class="image-container" id="imageContainer">
+<img alt="Base Image" src="images/base_image.jpg" width="1687"/><!-- Google Earth View -->
+<div class="hotspot hotspot-red" onclick="openModal(0)" style="top: 2.9046vw; left: 14.9970vw;"></div>
+<div class="hotspot hotspot-yellow" onclick="openModal(1)" style="top: 19.1464vw; left: 13.5744vw;"></div>
+<div class="hotspot hotspot-blue" onclick="openModal(2)" style="top: 25.4298vw; left: 58.3877vw;"></div>
+<div class="hotspot hotspot-blue" onclick="openModal(3)" style="top: 25.6669vw; left: 52.4007vw;"></div>
+<!--<div class="hotspot hotspot-yellow" style="top: 430px; left: 1072px;" onclick="openModal(4)"></div>-->
+<!--<div class="hotspot hotspot-blue" style="top: 406px; left: 1077px;" onclick="openModal(5)"></div>-->
+<!--<div class="hotspot hotspot-yellow" style="top: 384px; left: 1085px;" onclick="openModal(6)"></div>-->
+<!--<div class="hotspot hotspot-yellow" style="top: 438px; left: 1137px;" onclick="openModal(7)"></div>-->
+</div>
+<!-- Landing Zone -->
+<div class="modal" id="modal0">
+<div class="modal-box">
+<span class="close" onclick="closeModal(0)">×</span>
+<div class="modal-heading">ANTENNA</div>
+<img alt="Zoomed Image 1" class="modal-content" src="images/Comp_01.jpg"/>
+<div class="modal-description">COMS ANTENNA</div>
+</div>
+</div>
+<!-- Child Hurt Knee Yellow-->
+<div class="modal" id="modal1">
+<div class="modal-box">
+<span class="close" onclick="closeModal(1)">×</span>
+<div class="modal-heading">REAR PASSENGER SIDE</div>
+<img alt="Zoomed Image 2" class="modal-content" src="images/Comp_02.jpg"/>
+<div class="modal-description">Just a bunch of stuff in the back</div>
+</div>
+</div>
+<!-- License Plates Blue-->
+<div class="modal" id="modal2">
+<div class="modal-box">
+<span class="close" onclick="closeModal(2)">×</span>
+<div class="modal-heading">MID PASSENGER SIDE BEHIND CAB</div>
+<img alt="Zoomed Image 3" class="modal-content" src="images/Comp_03.jpg"/>
+<div class="modal-description">MORE IMPORTANT STUFF</div>
+</div>
+</div>
+<!--NIST -->
+<div class="modal" id="modal3">
+<div class="modal-box">
+<span class="close" onclick="closeModal(3)">×</span>
+<div class="modal-heading">MID PASSENGER SIDE 2</div>
+<img alt="Zoomed Image 4" class="modal-content" src="images/Comp_04.jpg"/>
+<div class="modal-description">More Stuff just in a bigger space on the passenger side</div>
+</div>
+</div>
+<!-- Female holding cell phone YELLOW -->
+<div class="modal" id="modal4">
+<div class="modal-box">
+<span class="close" onclick="closeModal(4)">×</span>
+<div class="modal-heading">FEMALE HOLDING CELL PHONE</div>
+<img alt="Zoomed Image 5" class="modal-content" src="images/FemalePhone.jpg"/>
+<div class="modal-description">Brown/Black adult Female holding a cell phone in right hand.</div>
+</div>
+</div>
+<!-- Male holding gun -->
+<div class="modal" id="modal5">
+<div class="modal-box">
+<span class="close" onclick="closeModal(5)">×</span>
+<div class="modal-heading">MALE SUSPECT HOLDING GUN</div>
+<img alt="Zoomed Image 6" class="modal-content" src="images/MaleGun.jpg"/>
+<div class="modal-description">White adult male holding a gun in the right hand.</div>
+</div>
+</div>
+<!-- Female holding Glasses  -->
+<div class="modal" id="modal6">
+<div class="modal-box">
+<span class="close" onclick="closeModal(6)">×</span>
+<div class="modal-heading">FEMALE HOLDING SUNGLASSES</div>
+<img alt="Zoomed Image 7" class="modal-content" src="images/FemaleSunglasses.jpg"/>
+<div class="modal-description">White adult female holding sunglasses in right hand.</div>
+</div>
+</div>
+<!-- Asian male holding bottle of water -->
+<div class="modal" id="modal7">
+<div class="modal-box">
+<span class="close" onclick="closeModal(7)">×</span>
+<div class="modal-heading">MALE HOLDING A WATER BOTTLE</div>
+<img alt="Zoomed Image 8" class="modal-content" src="images/MaleAsian_Water.jpg"/>
+<div class="modal-description">Asian adult male holding a water bottle.</div>
+</div>
+</div>
+<script>
+  function openModal(index) {
+    document.getElementById('modal' + index).style.display = "block";
+  }
+  function closeModal(index) {
+    document.getElementById('modal' + index).style.display = "none";
+  }
+</script>
+<script>
+  document.querySelectorAll('.hotspot').forEach(hotspot => {
+    hotspot.addEventListener('mousedown', function(e) {
+      e.preventDefault();
+      const vwWidth = window.innerWidth;
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const initialLeft = parseFloat(this.style.left);
+      const initialTop = parseFloat(this.style.top);
+
+      function onMouseMove(event) {
+        const dx = event.clientX - startX;
+        const dy = event.clientY - startY;
+        const newLeft = initialLeft + (dx / vwWidth * 100);
+        const newTop = initialTop + (dy / vwWidth * 100);
+        hotspot.style.left = newLeft.toFixed(4) + 'vw';
+        hotspot.style.top = newTop.toFixed(4) + 'vw';
+      }
+
+      function onMouseUp() {
+        document.removeEventListener('mousemove', onMouseMove);
+        document.removeEventListener('mouseup', onMouseUp);
+      }
+
+      document.addEventListener('mousemove', onMouseMove);
+      document.addEventListener('mouseup', onMouseUp);
+    });
+
+    hotspot.ondragstart = () => false;
+  });
+</script>
+</body>
+</html>
